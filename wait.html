@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Triage - My Wait Time</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="user">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Hospital Triage</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </header>
+  <div class="menu-backdrop" hidden></div>
+  <nav id="site-menu" class="menu-panel" aria-label="Main menu">
+    <div class="menu-head"><p class="menu-title">Menu</p><button type="button" class="menu-close" aria-label="Close menu">✕</button></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="user.html">Patient check-in</a></li>
+      <li><a href="wait.html" aria-current="page"> My wait time</a></li>
+      <li><button type="button" class="menu-item" id="menu-signout">Sign out</button></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>My Wait Time</h1>
+
+    <section id="signin-card" class="card narrow">
+      <p class="description" style="margin-bottom: 24px">Sign in with the name and email you used to check in.</p>
+      <form id="signin-form">
+        <div class="field" style="margin-bottom: 16px">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field" style="margin-bottom: 24px">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="center"><button type="submit" class="btn-primary btn-block" id="signin-btn">Show my wait time</button></div>
+      </form>
+      <div id="signin-message" class="message error" role="alert" hidden></div>
+      <p class="center muted" style="margin-bottom:0">Not checked in yet? <a href="user.html">Check in here</a>.</p>
+    </section>
+
+    <section id="wait-result" class="card wait-card" aria-live="polite" hidden>
+      <h2>Hello, <span id="who"></span></h2>
+      <div id="waiting-view">
+        <p style="margin:0">Your approximate wait time is</p>
+        <p class="big" id="wait-big"></p>
+        <div class="facts">
+          <div class="fact"><div class="value" id="fact-ahead"></div><div class="name">Patients ahead of you</div></div>
+          <div class="fact"><div class="value" id="fact-position"></div><div class="name">Your place in line</div></div>
+          <div class="fact"><div class="value"><span class="badge" id="fact-priority"></span></div><div class="name">Urgency</div></div>
+        </div>
+        <p class="muted" style="margin:0">You have waited <strong id="fact-waited"></strong> so far. This estimate gets shorter as patients are treated, and it can change if staff re-prioritise.</p>
+      </div>
+      <div id="status-note" class="message info" hidden></div>
+      <p class="muted" id="updated" style="margin-top: 16px"></p>
+      <div class="action-group">
+        <button type="button" class="btn-secondary" id="refresh-btn">Refresh now</button>
+        <button type="button" class="btn-primary" id="signout-btn">Sign out</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">If your symptoms get worse, tell the nurse at the desk straight away.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/wait.js"></script>
+</body>
+</html>

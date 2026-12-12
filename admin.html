@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Triage - Staff Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Hospital Triage</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </header>
+  <div class="menu-backdrop" hidden></div>
+  <nav id="site-menu" class="menu-panel" aria-label="Main menu">
+    <div class="menu-head"><p class="menu-title">Menu</p><button type="button" class="menu-close" aria-label="Close menu">✕</button></div>
+    <ul>
+      <li><a href="index.html"> Home</a></li>
+      <li><a href="admin.html" aria-current="page">Staff dashboard</a></li>
+      <li><button type="button" class="menu-item" id="menu-signout" hidden>Sign out</button></li>
+    </ul>
+  </nav>
+
+  <main class="wide">
+    <h1>Hospital Triage - Admin</h1>
+
+    <section id="login-card" class="card narrow">
+      <p class="description" style="margin-bottom: 24px">Staff sign in to see and manage the full list of patients.</p>
+      <form id="login-form">
+        <div class="field" style="margin-bottom: 16px">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" required>
+        </div>
+        <div class="field" style="margin-bottom: 24px">
+          <label for="passcode">Passcode</label>
+          <input id="passcode" name="passcode" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="center"><button type="submit" class="btn-primary btn-block">Sign in</button></div>
+      </form>
+      <div id="login-message" class="message error" role="alert" hidden></div>
+    </section>
+
+    <div id="dashboard" hidden>
+      <p class="description">Welcome, <strong id="staff-name"></strong>. Patients are listed below by queue score (severity plus time waited). Attention is rated out of 10 (1 = less significant, 10 = most).</p>
+
+      <div class="stats">
+        <div class="stat"><div class="value" id="stat-waiting">0</div><div class="name">Patients waiting</div></div>
+        <div class="stat"><div class="value" id="stat-treating">0</div><div class="name">In treatment</div></div>
+        <div class="stat"><div class="value" id="stat-longest">0 min</div><div class="name">Longest wait</div></div>
+      </div>
+
+      <section class="card" aria-labelledby="list-heading">
+        <div class="toolbar">
+          <h2 id="list-heading" style="margin:0">Full list of patients</h2>
+          <div>
+            <button type="button" class="btn-secondary" id="refresh-btn">Refresh</button>
+            <button type="button" class="btn-secondary" id="signout-btn">Sign out</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Patient</th>
+                <th scope="col">Injury Type</th>
+                <th scope="col">Pain Level</th>
+                <th scope="col">Necessary Attention</th>
+                <th scope="col">Queue Score</th>
+                <th scope="col">Time Waited</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="sr-only">Select</span></th>
+              </tr>
+            </thead>
+            <tbody id="queue-body"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-bottom:0" id="updated"></p>
+        <p class="muted" style="margin:4px 0 0">Queue score = necessary attention + 1 point for every <span id="aging-note">30</span> minutes waited (up to +5).</p>
+      </section>
+
+      <section class="card" aria-labelledby="actions-heading">
+        <h2 id="actions-heading" class="center">Selection actions</h2>
+        <p class="selection-status" id="selection-status">Selected Entry: none</p>
+        <div class="action-group">
+          <button type="button" class="btn-primary" id="inc-btn" disabled>⬆️ Increase Necessary Attention</button>
+          <button type="button" class="btn-secondary" id="dec-btn" disabled>⬇️ Decrease Necessary Attention</button>
+          <button type="button" class="btn-secondary" id="treat-btn" disabled>🩺 Start Treatment</button>
+          <button type="button" class="btn-danger" id="remove-btn" disabled>🗑️ Remove From Triage</button>
+        </div>
+        <div id="action-message" class="message success" role="status" hidden></div>
+      </section>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

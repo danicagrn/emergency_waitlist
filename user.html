@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Triage - Patient Check-in</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="user">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html"> Hospital Triage</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </header>
+  <div class="menu-backdrop" hidden></div>
+  <nav id="site-menu" class="menu-panel" aria-label="Main menu">
+    <div class="menu-head"><p class="menu-title">Menu</p><button type="button" class="menu-close" aria-label="Close menu">✕</button></div>
+    <ul>
+      <li><a href="index.html"> Home</a></li>
+      <li><a href="user.html" aria-current="page"> Patient check-in</a></li>
+      <li><a href="wait.html"> My wait time</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Hospital Triage - Patient</h1>
+    <p class="description" id="intro">Tell us about yourself, choose where it hurts and how strong the pain is, then submit.</p>
+
+    <form id="checkin-form">
+      <section class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">About you</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input id="firstName" name="firstName" type="text" maxlength="50" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input id="lastName" name="lastName" type="text" maxlength="50" autocomplete="family-name" required>
+          </div>
+          <div class="field full">
+            <label for="email">Email <span class="hint">(your unique ID — you will use it, with your name, to sign in and see your wait time)</span></label>
+            <input id="email" name="email" type="email" maxlength="100" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="dob">Date of birth</label>
+            <input id="dob" name="dateOfBirth" type="date" min="1900-01-01" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="hint">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel">
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="injury-heading">
+        <h2 id="injury-heading" class="center">Type of injury</h2>
+        <div class="chip-group" id="injury-group" role="group" aria-labelledby="injury-heading">Loading…</div>
+      </section>
+
+      <section class="card" aria-labelledby="pain-heading">
+        <h2 id="pain-heading" class="center">Level of pain</h2>
+        <div class="pain-scale" id="pain-group" role="group" aria-labelledby="pain-heading"></div>
+        <div class="scale-labels"><span>1 = Not bad</span><span>10 = Unbearable</span></div>
+      </section>
+
+      <div class="center">
+        <button type="submit" class="btn-primary btn-block" id="submit-btn" disabled>Submit Entry</button>
+        <div id="form-message" class="message error" role="alert" hidden></div>
+      </div>
+    </form>
+
+    <section id="result-card" class="card wait-card" tabindex="-1" aria-live="polite" hidden>
+      <h2>You are checked in</h2>
+      <p>Thank you, <strong id="result-name"></strong>. Your approximate wait time is:</p>
+      <p class="big" id="result-wait"></p>
+      <div class="facts">
+        <div class="fact"><div class="value" id="result-ahead"></div><div class="name">Patients ahead of you</div></div>
+        <div class="fact"><div class="value" id="result-position"></div><div class="name">Your place in line</div></div>
+        <div class="fact"><div class="value"><span class="badge" id="result-priority"></span></div><div class="name">Urgency</div></div>
+      </div>
+      <p class="muted">The estimate updates as patients are treated. Sign in any time with your name and email to see it.</p>
+      <a class="btn-link" href="wait.html">Track my wait time</a>
+    </section>
+  </main>
+  <footer class="site-footer">If you think your life is in danger, tell the nurse at the desk straight away.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>

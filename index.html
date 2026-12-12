@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Triage - Home</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="home">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html"> Hospital Triage</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </header>
+  <div class="menu-backdrop" hidden></div>
+  <nav id="site-menu" class="menu-panel" aria-label="Main menu">
+    <div class="menu-head"><p class="menu-title">Menu</p><button type="button" class="menu-close" aria-label="Close menu">✕</button></div>
+    <ul>
+      <li><a href="index.html" aria-current="page"> Home</a></li>
+      <li><a href="user.html"> Patient check-in</a></li>
+      <li><a href="wait.html"> My wait time</a></li>
+      <li><a href="admin.html">Staff dashboard</a></li>
+    </ul>
+    <p class="menu-note">Patients: check in, then track your wait. Staff: sign in to manage the list.</p>
+  </nav>
+
+  <header class="hero">
+    <div class="cross" aria-hidden="true">🏥</div>
+    <h1>Hospital Triage</h1>
+    <p class="tagline">Tell us where it hurts and how much. See your approximate wait time while our staff treat the most urgent patients first.</p>
+  </header>
+
+  <main>
+    <div class="role-grid">
+      <section class="role-card user" aria-labelledby="patient-title">
+        <div class="icon" aria-hidden="true">🧑</div>
+        <h2 id="patient-title">I am a patient</h2>
+        <p>Check in with your injury and pain level, then sign in with your name and email to see your approximate wait time.</p>
+        <div class="actions">
+          <a class="btn-link" href="user.html">Check in</a>
+          <a class="btn-link outline" href="wait.html">My wait time</a>
+        </div>
+      </section>
+      <section class="role-card admin" aria-labelledby="staff-title">
+        <div class="icon" aria-hidden="true">🧑‍⚕️</div>
+        <h2 id="staff-title">I am hospital staff</h2>
+        <p>See the full list of patients, change priorities, start treatment and remove patients who have been seen.</p>
+        <div class="actions">
+          <a class="btn-link" href="admin.html">Staff dashboard</a>
+        </div>
+      </section>
+    </div>
+
+    <h2 class="center" style="margin-top: 48px;">How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Check in</h3><p>The patient picks an injury type and a pain level from 1 to 10.</p></div>
+      <div class="step"><span class="num">2</span><h3>Prioritise</h3><p>Staff see everyone ranked by severity and time already waited.</p></div>
+      <div class="step"><span class="num">3</span><h3>Track</h3><p>Patients sign in to see an approximate wait that updates automatically.</p></div>
+      <div class="step"><span class="num">4</span><h3>Treat</h3><p>Once a patient is seen, staff remove them and everyone behind moves up.</p></div>
+    </div>
+
+    <div class="card" style="margin-top: 24px;">
+      <h2 class="center">How the queue is ordered</h2>
+      <p class="center" style="margin-top:0">Two things decide who is seen first: <strong>how severe</strong> the case is, and <strong>how long</strong> the patient has already waited.</p>
+      <p class="formula"><strong>Queue score</strong> = necessary attention (1–10, set from the pain level and adjusted by staff) + 1 point for every 30 minutes waited (up to +5). The highest score is seen first; ties go to whoever arrived first.</p>
+      <h3 class="center" style="margin-top: 24px;">Urgency colours</h3>
+      <div class="badges">
+        <span class="badge low">1–3 Low</span>
+        <span class="badge moderate">4–6 Moderate</span>
+        <span class="badge high">7–8 High</span>
+        <span class="badge critical">9–10 Critical</span>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">CST3106 · Assignment #3 · Hospital Triage App</footer>
+  <script src="js/menu.js"></script>
+</body>
+</html>
