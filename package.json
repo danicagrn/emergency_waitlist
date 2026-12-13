@@ -1,0 +1,15 @@
+{
+  "name": "emergency_waitlist",
+  "version": "1.0.0",
+  "description": "Hospital Triage web app (CST3106 Assignment #3) - Node.js, Express and MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "mysql2": "^3.15.0"
+  }
+}
