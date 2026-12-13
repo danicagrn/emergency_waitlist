@@ -277,7 +277,7 @@ input:hover, select:hover { border-color: var(--primary); }
 .stat .name { font-size: .875rem; color: var(--muted); }
 
 .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-1); margin-bottom: var(--space-2); }
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; position: relative; }
 table { width: 100%; border-collapse: collapse; text-align: left; min-width: 780px; }
 thead th { background: var(--admin-primary); color: var(--white); font-weight: 600; padding: 12px 10px; font-size: .9rem; }
 thead th:first-child { border-top-left-radius: var(--radius-btn); }
