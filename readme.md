@@ -42,10 +42,8 @@ The queue is ordered by two things: **severity of injury** and **length of time 
 emergency_waitlist/
 ├── server.js               ← Express server + all API routes
 ├── package.json
-├── .env.example            ← copy to ".env" and fill in
 ├── .gitignore
-├── database/
-│   └── schema.sql          ← creates the database, 7 tables and sample data
+├── schema.sql          ← creates the database, 7 tables and sample data
 ├── public/                 ← everything the browser loads
 │   ├── index.html          ← Home
 │   ├── user.html           ← Patient check-in
@@ -53,11 +51,7 @@ emergency_waitlist/
 │   ├── admin.html          ← Staff sign-in and dashboard
 │   ├── css/styles.css      ← design system + hamburger menu
 │   └── js/                 ← common.js, menu.js, user.js, wait.js, admin.js
-└── docs/
-    ├── db.md               ← database design (Lab 11)
-    ├── schema.png          ← ERD (Lab 11)
-    ├── design_system.md    ← design system (Lab 10)
-    └── screenshots/
+└──images/
 ```
  
 ## Setup
