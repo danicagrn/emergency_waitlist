@@ -1,5 +1,4 @@
 // server.js
-// CST3106 Assignment #3 - Hospital Triage App
 // Node.js + Express + MySQL.  Start with:  node server.js
 //
 // What this server does
@@ -44,7 +43,7 @@ const pool = mysql.createPool({
   dateStrings: true            // dates come back as plain text, e.g. "1998-04-12"
 });
 
-// ---------------------------------------------------------------- helpers
+// helpers
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
@@ -78,7 +77,7 @@ async function priorityIdFor(db, attention) {
   return rows[0].priority_id;
 }
 
-// ------------------------------------------------------------- the queue
+// the queue
 // Loads everyone who is waiting or being treated, ranks the waiting patients
 // and works out each one's position and approximate wait.
 async function loadQueue(db = pool) {
@@ -127,7 +126,7 @@ async function loadQueue(db = pool) {
   return { waiting, inTreatment };
 }
 
-// ---------------------------------------------------------- patient API
+//  patient API
 app.get('/api/injury-types', wrap(async (req, res) => {
   const [rows] = await pool.query(
     'SELECT injury_type_id, name FROM injury_types ORDER BY injury_type_id');
@@ -192,7 +191,7 @@ app.post('/api/checkin', wrap(async (req, res) => {
   const injuryTypeId = Number(b.injuryTypeId);
   const painLevel    = Number(b.painLevel);
 
-  // ---- validation
+  // validation
   if (!firstName || firstName.length > 50) throw new HttpError(400, 'Please enter a first name (max 50 characters).');
   if (!lastName  || lastName.length  > 50) throw new HttpError(400, 'Please enter a last name (max 50 characters).');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 100) {
@@ -255,7 +254,7 @@ app.post('/api/checkin', wrap(async (req, res) => {
   });
 }));
 
-// ------------------------------------------------------------ staff API
+// staff API
 const sessions = new Map();     // token -> { staffId, name, expires }
 
 function sameSecret(a, b) {
@@ -404,7 +403,7 @@ app.post('/api/admin/entries/:id/remove', requireStaff, wrap(async (req, res) =>
   res.json({ entry_id: id, message: 'Patient removed from triage.' });
 }));
 
-// ------------------------------------------------------------- errors
+// errors
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
 
 app.use((err, req, res, next) => {

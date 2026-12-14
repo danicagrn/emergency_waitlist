@@ -22,7 +22,7 @@ let timer = null;
 
 const auth = () => ({ headers: { Authorization: 'Bearer ' + token } });
 
-// ---------------------------------------------------------- sign in / out
+// sign in / out
 loginForm.addEventListener('submit', async e => {
   e.preventDefault();
   hideMessage(loginMessage);
@@ -64,7 +64,7 @@ function showDashboard() {
   timer = setInterval(loadQueue, REFRESH_SECONDS * 1000);
 }
 
-// ------------------------------------------------------------ the list
+// the list
 async function loadQueue() {
   try {
     const data = await api('/api/admin/queue', auth());
@@ -127,7 +127,7 @@ function updateActions() {
   removeBtn.disabled = !sel;
 }
 
-// --------------------------------------------------------- the actions
+// the actions
 async function act(path, body, confirmText) {
   if (selectedId === null) return;
   if (confirmText && !window.confirm(confirmText)) return;
